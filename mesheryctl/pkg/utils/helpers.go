@@ -597,8 +597,11 @@ func ValidateURL(URL string) error {
 	return nil
 }
 
-// TruncateID shortens an id to 8 characters
+// TruncateID shortens an id to 8 characters. If the id is 8 characters or fewer, it returns the id as-is.
 func TruncateID(id string) string {
+	if len(id) <= 8 {
+		return id
+	}
 	ShortenedID := id[0:8]
 	return ShortenedID
 }
